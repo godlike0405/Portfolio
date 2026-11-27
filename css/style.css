@@ -173,6 +173,19 @@ main, .footer { position: relative; z-index: 10; }
 @keyframes pulse { 50% { opacity: 0.5; } }
 
 .avatar-wrap { margin-bottom: 1.5rem; }
+/* dashed orbit ring + small planet circling the universe avatar */
+.avatar-orbit {
+  position: absolute; inset: -16px; border-radius: 50%; pointer-events: none;
+  border: 1px dashed rgba(34, 211, 238, 0.28);
+  animation: orbit-spin 24s linear infinite;
+}
+.planet {
+  position: absolute; top: -5px; left: 50%; width: 10px; height: 10px; margin-left: -5px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #e0f2fe, #22d3ee 45%, #7c3aed);
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.8);
+}
+@keyframes orbit-spin { to { transform: rotate(360deg); } }
 .avatar {
   display: block; width: 200px; height: 200px; border-radius: 50%; object-fit: cover;
   object-position: 50% 40%;

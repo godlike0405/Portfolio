@@ -11,7 +11,7 @@ Open `index.html` in a browser. Or serve the folder with any static server, for 
 ## Before you publish
 
 1. **Resume.** Copy `Michael_Lee_Resume.pdf` into this folder, next to `index.html`. Every "Download CV" button links to it.
-2. **Avatar.** The hero shows `assets/kitten-typing.gif`. To use a different image, replace that file or change the `src` of the `.avatar` image in `index.html`. If the image fails to load, the page falls back to the `assets/avatar.svg` initials badge.
+2. **Avatar.** The hero shows an animated universe: a spiral galaxy drawn by `js/avatar.js` on the `#universe-avatar` canvas. To use a photo instead, replace that `<canvas>` in `index.html` with `<img src="assets/your-photo.jpg" class="avatar" alt="Michael Lee">`.
 3. **Contact (optional).** In `js/data.js`, set `PROFILE.email` and `PROFILE.linkedin`. The Contact section adds a button for each one you fill in.
 
 ## Editing content
@@ -37,9 +37,10 @@ css/style.css       all styles
 js/data.js          content
 js/background.js    starfield + glowing cursor with orbit and particle trail
 js/sphere.js        three.js wireframe sphere behind the avatar
+js/avatar.js        animated spiral-galaxy avatar
 js/main.js          navbar, bio typer, rendering, scroll effects
-assets/kitten-typing.gif  hero avatar
-assets/avatar.svg   fallback avatar / favicon
+assets/kitten-typing.gif  previous avatar (unused)
+assets/avatar.svg   "ML" badge (favicon)
 ```
 
 ## Deploy

@@ -62,7 +62,8 @@
       <div class="status-pill">SYSTEM ONLINE</div>
 
       <div class="avatar-wrap">
-        <img src="assets/kitten-typing.gif" onerror="this.onerror=null;this.src='assets/avatar.svg'" alt="Animated kitten in a hoodie typing on a laptop" class="avatar" width="200" height="200" />
+        <div class="avatar-orbit" aria-hidden="true"><span class="planet"></span></div>
+        <canvas id="universe-avatar" class="avatar" role="img" aria-label="Animated spiral galaxy" width="200" height="200"></canvas>
       </div>
 
       <h1 class="hero-name">MICHAEL LEE</h1>
@@ -183,6 +184,7 @@
   <script src="js/data.js" defer></script>
   <script src="js/background.js" defer></script>
   <script src="js/sphere.js" defer></script>
+  <script src="js/avatar.js" defer></script>
   <script src="js/main.js" defer></script>
 </body>
 </html>
