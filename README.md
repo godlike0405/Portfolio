@@ -1,2 +1,61 @@
 # Portfolio
-Senior AI &amp; Software Engineer in Singapore. I build production AI systems: LLM pipelines, RAG, full-stack apps, and cloud infrastructure. I also author and validate frontier-model evaluation tasks for Snorkel AI, AfterQuery, and Handshake. I care about AI that's measurable, reliable, and actually ships.
+
+Senior AI & Software Engineer in Singapore. I build production AI systems: LLM pipelines, RAG, full-stack apps, and cloud infrastructure. I also author and validate frontier-model evaluation tasks for Snorkel AI, AfterQuery, and Handshake. I care about AI that's measurable, reliable, and actually ships.
+
+This repo is my portfolio website, a static site built with plain HTML, CSS and JavaScript. There is no build step.
+
+## Run locally
+
+Open `index.html` in a browser. Or serve the folder with any static server, for example `python -m http.server 8000`, and open http://localhost:8000.
+
+## Before you publish
+
+1. **Resume.** Copy `Michael_Lee_Resume.pdf` into this folder, next to `index.html`. Every "Download CV" button links to it.
+2. **Avatar.** The hero shows `assets/kitten-typing.gif`. To use a different image, replace that file or change the `src` of the `.avatar` image in `index.html`. If the image fails to load, the page falls back to the `assets/avatar.svg` initials badge.
+3. **Contact (optional).** In `js/data.js`, set `PROFILE.email` and `PROFILE.linkedin`. The Contact section adds a button for each one you fill in.
+
+## Editing content
+
+All text lives in `js/data.js`:
+
+| Constant | What it controls |
+| --- | --- |
+| `PROFILE` | Name, links, About summary |
+| `STATS` | The four stat tiles in the hero |
+| `BIOS` | Lines cycled by **Generate new bio** |
+| `SKILLS` | Technology categories and icons (`mono: true` turns a dark logo white) |
+| `EXTRA_SKILLS` | Chips under the technology grid |
+| `ARSENAL` | Skill bars in About |
+| `TIMELINE` | Experience and education timeline |
+| `PROJECTS` | Project cards (open-source projects, credited to their authors) |
+
+## Files
+
+```
+index.html          page structure
+css/style.css       all styles
+js/data.js          content
+js/background.js    starfield + glowing cursor with orbit and particle trail
+js/sphere.js        three.js wireframe sphere behind the avatar
+js/main.js          navbar, bio typer, rendering, scroll effects
+assets/kitten-typing.gif  hero avatar
+assets/avatar.svg   fallback avatar / favicon
+```
+
+## Deploy
+
+Upload the folder as-is to Vercel, Netlify, GitHub Pages or Cloudflare Pages. You don't need a framework preset or a build command.
+
+## Projects section
+
+The four project cards are open-source projects by other authors: RAGFlow, promptfoo, OpenHands and Vercel Chatbot. Each card credits its maintainers and links to the original repository. The "Where It Meets My Work" text ties each one to real resume experience. Don't relabel these as your own work.
+
+To turn one into your own project:
+
+1. Fork it into github.com/godlike0405.
+2. Ship a real feature on the fork, such as a pgvector RAG pipeline or an eval dashboard.
+3. Deploy it.
+4. Update that project's entry in `js/data.js`:
+   - Point `githubUrl` and `demoUrl` at your fork and deployment.
+   - Set `by` to something like "Michael Lee · built on vercel/chatbot".
+   - Add a `contribution` string. The card shows it in a "My Contribution" block.

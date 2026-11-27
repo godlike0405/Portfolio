@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Michael Lee | Senior AI & Software Engineer</title>
+  <meta name="description" content="Portfolio of Michael Lee — Senior AI & Software Engineer specializing in LLM systems, RAG, agentic workflows, and cloud-native backends." />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Michael Lee | Senior AI & Software Engineer" />
+  <meta property="og:description" content="LLM systems · RAG · Agentic workflows · Cloud-native backend" />
+  <link rel="icon" href="assets/avatar.svg" type="image/svg+xml" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Boot screen -->
+  <div id="boot" aria-hidden="true">
+    <h1 class="boot-logo">MICHAEL<span>.LEE</span></h1>
+    <p class="boot-status">SYSTEM INITIALIZING...</p>
+  </div>
+
+  <!-- Starfield + cursor canvas -->
+  <canvas id="fluid-bg" aria-hidden="true"></canvas>
+
+  <!-- Scroll progress -->
+  <div id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ============ NAVBAR ============ -->
+  <nav id="navbar">
+    <div class="nav-inner">
+      <a href="#home" class="nav-logo" data-scroll>MICHAEL<span>.LEE</span></a>
+      <div class="nav-links">
+        <a href="#home" data-scroll data-nav="home">HOME<i></i></a>
+        <a href="#technologies" data-scroll data-nav="technologies">STACK<i></i></a>
+        <a href="#about" data-scroll data-nav="about">ABOUT<i></i></a>
+        <a href="#projects" data-scroll data-nav="projects">PROJECTS<i></i></a>
+        <a href="#contact" data-scroll data-nav="contact">CONTACT<i></i></a>
+      </div>
+      <div class="nav-actions">
+        <a class="btn-outline btn-sm" data-resume download>DOWNLOAD CV</a>
+      </div>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false">☰</button>
+    </div>
+    <div class="nav-mobile">
+      <a href="#home" data-scroll data-nav="home">HOME</a>
+      <a href="#technologies" data-scroll data-nav="technologies">STACK</a>
+      <a href="#about" data-scroll data-nav="about">ABOUT</a>
+      <a href="#projects" data-scroll data-nav="projects">PROJECTS</a>
+      <a href="#contact" data-scroll data-nav="contact">CONTACT</a>
+      <a class="btn-outline btn-block" data-resume download>DOWNLOAD CV</a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- ============ HOME ============ -->
+    <section id="home">
+      <div id="profile-sphere" aria-hidden="true"></div>
+
+      <div class="status-pill">SYSTEM ONLINE</div>
+
+      <div class="avatar-wrap">
+        <img src="assets/kitten-typing.gif" onerror="this.onerror=null;this.src='assets/avatar.svg'" alt="Animated kitten in a hoodie typing on a laptop" class="avatar" width="200" height="200" />
+      </div>
+
+      <h1 class="hero-name">MICHAEL LEE</h1>
+      <h2 class="hero-role">SENIOR AI &amp; SOFTWARE ENGINEER</h2>
+
+      <div class="terminal">
+        <div class="terminal-bar">
+          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+          <span class="terminal-title">NEURAL_CORE // BIO_GENERATOR</span>
+        </div>
+        <p class="terminal-body"><span class="prompt">&gt;</span><span id="bio-text"></span><span id="bio-caret" class="caret"></span></p>
+      </div>
+
+      <button id="bio-btn" class="btn-pill"><span>✦</span> GENERATE NEW BIO</button>
+
+      <div class="stats" id="stats"></div>
+
+      <div class="hero-ctas">
+        <a href="#about" data-scroll class="btn-outline">VIEW MY WORK</a>
+        <a class="btn-solid" data-resume download>DOWNLOAD CV</a>
+      </div>
+
+      <div class="scroll-hint">SCROLL ↓</div>
+    </section>
+
+    <!-- ============ TECHNOLOGIES ============ -->
+    <section id="technologies" class="section-container">
+      <div class="section-head reveal">
+        <h2 class="section-title">Technologies I Work With</h2>
+        <p class="section-sub">The stack behind my retrieval systems, agents, and data pipelines</p>
+      </div>
+      <div id="tech-grid" class="tech-grid"></div>
+      <div class="extra-skills reveal">
+        <span class="extra-label">// ALSO IN THE TOOLKIT</span>
+        <div id="extra-chips" class="chips"></div>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section id="about" class="section-container">
+      <h2 class="section-title reveal">About Me</h2>
+      <p class="about-summary reveal" id="about-summary"></p>
+
+      <div class="about-grid">
+        <aside class="about-side">
+          <div class="glass-card arsenal reveal" id="arsenal-card">
+            <h3 class="grad-text card-heading">Tech Arsenal</h3>
+            <div id="arsenal"></div>
+
+            <div class="side-divider">
+              <h3 class="grad-text card-heading small">Quick Facts</h3>
+              <div class="fact-list">
+                <div class="fact">
+                  <span class="fact-icon">📍</span>
+                  <div><div class="fact-title">Singapore</div><div class="fact-sub">Working remotely across time zones</div></div>
+                </div>
+                <div class="fact">
+                  <span class="fact-icon">🎓</span>
+                  <div><div class="fact-title">B.S. Computer Science</div><div class="fact-sub">Shanghai Jiao Tong University</div></div>
+                </div>
+                <a class="fact fact-link" id="fact-github" target="_blank" rel="noopener noreferrer">
+                  <img src="https://cdn.simpleicons.org/github/white" alt="" class="fact-img" />
+                  <div><div class="fact-title">GitHub</div><div class="fact-sub">github.com/godlike0405</div></div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <div class="timeline">
+          <div class="timeline-line" aria-hidden="true"></div>
+          <div id="timeline-items" class="timeline-items"></div>
+        </div>
+      </div>
+
+      <div class="credentials">
+        <h3 class="section-title reveal">Credentials</h3>
+        <div id="cred-grid" class="cred-grid"></div>
+      </div>
+    </section>
+
+    <!-- ============ PROJECTS ============ -->
+    <section id="projects" class="section-container">
+      <h2 class="section-title reveal">Projects</h2>
+      <p class="projects-intro reveal">
+        Open-source AI systems I study, run, and build on. Each one sits right next to work I've shipped in production:
+        retrieval, evaluation, agents, and full-stack AI apps.
+      </p>
+      <div id="project-grid" class="project-grid"></div>
+      <p class="projects-note reveal">
+        // These projects are built and maintained by their respective authors. Links go to the original repositories.
+      </p>
+    </section>
+
+    <!-- ============ CONTACT ============ -->
+    <section id="contact" class="section-container">
+      <h2 class="section-title reveal">Let's Build Something</h2>
+      <div class="terminal contact-terminal reveal">
+        <div class="terminal-bar">
+          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+          <span class="terminal-title">COMMS_CHANNEL // OPEN</span>
+        </div>
+        <div class="contact-body">
+          <p><span class="prompt">&gt;</span> Open to senior AI / LLM engineering roles, RAG &amp; agent systems work, and evaluation contracts.</p>
+          <p class="muted"><span class="prompt">&gt;</span> Based in Singapore · Remote-friendly</p>
+          <div class="contact-actions" id="contact-actions"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>© <span id="year"></span> MICHAEL<span class="cyan">.LEE</span></span>
+    <span class="muted">Senior AI &amp; Software Engineer · Singapore</span>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js" defer></script>
+  <script src="js/data.js" defer></script>
+  <script src="js/background.js" defer></script>
+  <script src="js/sphere.js" defer></script>
+  <script src="js/main.js" defer></script>
+</body>
+</html>
