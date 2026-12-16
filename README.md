@@ -12,7 +12,7 @@ Open `index.html` in a browser. Or serve the folder with any static server, for 
 
 1. **Resume.** Copy `Michael_Lee_Resume.pdf` into this folder, next to `index.html`. Every "Download CV" button links to it.
 2. **Avatar.** Replace `assets/avatar.jpg` to change the profile photo. The circular crop works best with the face centered.
-3. **Contact (optional).** In `js/data.js`, set `PROFILE.email` and `PROFILE.linkedin`. The Contact section adds a button for each one you fill in.
+3. **Contact.** Set `PROFILE.email` in `js/data.js` to update the visible address and the form recipient. Send Message opens a draft in the visitor's email app for them to review and send. Quick Facts and Connect With Me share the link in `PROFILE.linkedin`.
 
 ## Editing content
 

@@ -2,6 +2,8 @@
    Portfolio content — edit this file to update the site.
    ========================================================= */
 
+const YEARS_EXPERIENCE = "10+";
+
 const PROFILE = {
   name: "Michael Lee",
   firstName: "MICHAEL",
@@ -10,16 +12,15 @@ const PROFILE = {
   location: "Singapore",
   github: "https://github.com/godlike0405",
   resume: "Michael_Lee_Resume.pdf",
-  // Optional: fill these in and the Contact section shows extra buttons.
-  email: "",
+  email: "ronindev.mf@gmail.com",
   linkedin: "https://www.linkedin.com/in/michael-lee-828641454/",
   summary:
-    "Senior AI & Software Engineer with 8 years of experience building production backend systems, data platforms, and LLM applications for media, manufacturing, and enterprise clients. I specialize in RAG architectures, agentic workflows, LLM evaluation, and cloud-native services on AWS and Azure — from hybrid retrieval and document intelligence to Kafka pipelines and Kubernetes deployments — with a consistent focus on measurable quality, cost, and reliability.",
+    `I’m a senior AI and software engineer with ${YEARS_EXPERIENCE} years of experience in software development. I build production backend systems, data platforms, and LLM applications for media, manufacturing, and enterprise clients. I specialize in RAG architectures, agentic workflows, LLM evaluation, and cloud-native services on AWS and Azure — from hybrid retrieval and document intelligence to Kafka pipelines and Kubernetes deployments — with a consistent focus on measurable quality, cost, and reliability.`,
 };
 
 /* Hero stats (4 tiles). `color` is optional. */
 const STATS = [
-  { value: "8+", label: "YEARS EXP" },
+  { value: YEARS_EXPERIENCE, label: "YEARS EXP" },
   { value: "92%", label: "GROUNDED", color: "#22d3ee" },
   { value: "120K", label: "DOCS / MO", color: "#c084fc" },
   { value: "35%", label: "COST CUT" },
@@ -27,7 +28,7 @@ const STATS = [
 
 /* Bios cycled by the "GENERATE NEW BIO" button. <strong> is allowed. */
 const BIOS = [
-  "Senior AI & Software Engineer with <strong>8 years</strong> shipping production backends, data platforms, and <strong>LLM applications</strong> on AWS and Azure.",
+  `Senior AI & Software Engineer with <strong>${YEARS_EXPERIENCE} years</strong> of experience. I build production backends, data platforms, and <strong>LLM applications</strong> on AWS and Azure.`,
   "Led an <strong>LLM case-management copilot</strong> on Azure OpenAI, LangGraph, and FastAPI that <strong>cut caseworker research time by 40%</strong>.",
   "Architected <strong>hybrid retrieval</strong> (BM25 + pgvector + cross-encoder reranking) over 2M+ chunks, lifting answer groundedness from <strong>71% to 92%</strong>.",
   "Built a <strong>document-intelligence pipeline</strong> for 30+ form types, processing <strong>~120K documents a month at 96% field accuracy</strong>.",
@@ -306,7 +307,7 @@ const TAG_ICONS = {
 const CREDENTIALS = [
   {
     title: "Senior AI & Software Engineer",
-    org: "8 years in production",
+    org: `${YEARS_EXPERIENCE} years in software engineering`,
     icon: "briefcase",
     description: "Builds production LLM systems, RAG pipelines, and full-stack apps (Python, Next.js, cloud).",
     tags: ["LLM Systems", "RAG", "Full-Stack", "Cloud"],

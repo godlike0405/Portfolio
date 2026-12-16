@@ -20,9 +20,11 @@
   const linkedin = $("#fact-linkedin");
   if (PROFILE.linkedin) {
     linkedin.href = PROFILE.linkedin;
+    $("#contact-linkedin").href = PROFILE.linkedin;
     linkedin.querySelector(".fact-sub").textContent = PROFILE.name;
   } else {
     linkedin.remove();
+    $("#contact-linkedin").remove();
   }
   $("#year").textContent = new Date().getFullYear();
 
@@ -278,14 +280,35 @@
   }).join("");
 
   /* ---------- contact ---------- */
-  const actions = [];
-  if (PROFILE.email) actions.push(`<a class="btn-solid" href="mailto:${esc(PROFILE.email)}">EMAIL ME</a>`);
-  actions.push(
-    `<a class="btn-outline" href="${esc(PROFILE.github)}" target="_blank" rel="noopener noreferrer"><img src="https://cdn.simpleicons.org/github/22d3ee" alt="" /> GITHUB</a>`
-  );
-  if (PROFILE.linkedin) actions.push(`<a class="btn-outline" href="${esc(PROFILE.linkedin)}" target="_blank" rel="noopener noreferrer">LINKEDIN</a>`);
-  actions.push(`<a class="btn-outline" href="${esc(PROFILE.resume)}" download>DOWNLOAD CV</a>`);
-  $("#contact-actions").innerHTML = actions.join("");
+  const developerStats = [
+    [PROJECTS.length, "Featured Projects"],
+    [SKILLS.flatMap((group) => group.items).length, "Technologies"],
+    [CREDENTIALS.length, "Credentials"],
+    [YEARS_EXPERIENCE, "Years Experience"],
+  ];
+  $("#developer-stats").innerHTML = developerStats.map(([value, label]) =>
+    `<div><strong>${esc(value)}</strong>${label}</div>`
+  ).join("");
+  $("#contact-github").href = PROFILE.github;
+  const contactEmail = $("#contact-email");
+  contactEmail.href = `mailto:${PROFILE.email}`;
+  $("span", contactEmail).textContent = PROFILE.email;
+
+  const form = $("#contact-form");
+  const message = form.elements.message;
+  $("button", form).disabled = !PROFILE.email;
+
+  message.addEventListener("input", () => {
+    message.setCustomValidity(message.value.trim() ? "" : "Please enter a message.");
+  });
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const name = `${data.get("firstName").trim()} ${data.get("lastName").trim()}`;
+    const subject = `${data.get("topic")} inquiry from ${name}`;
+    const body = `${message.value.trim()}\n\n${name}\n${data.get("email")}`.replace(/\r?\n/g, "\r\n");
+    window.location.href = `${contactEmail.href}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
 
   /* ---------- scroll reveal ---------- */
   const revealObserver = new IntersectionObserver(

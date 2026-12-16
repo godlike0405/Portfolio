@@ -125,12 +125,14 @@
                   <div><div class="fact-title">B.S. Computer Science</div><div class="fact-sub">Shanghai Jiao Tong University</div></div>
                 </div>
                 <a class="fact fact-link" id="fact-github" target="_blank" rel="noopener noreferrer">
-                  <img src="https://cdn.simpleicons.org/github/white" alt="" class="fact-img" />
+                  <svg class="fact-img" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path id="github-mark" d="M12 .5a11.8 11.8 0 0 0-3.73 23c.59.1.81-.26.81-.57v-2.2c-3.3.72-4-1.4-4-1.4-.54-1.36-1.32-1.72-1.32-1.72-1.08-.74.08-.72.08-.72 1.2.08 1.82 1.22 1.82 1.22 1.06 1.81 2.78 1.29 3.46.99.11-.77.42-1.3.76-1.6-2.63-.3-5.4-1.32-5.4-5.86 0-1.3.46-2.36 1.22-3.19-.12-.3-.53-1.5.12-3.14 0 0 1-.32 3.26 1.22a11.3 11.3 0 0 1 5.94 0c2.26-1.54 3.25-1.22 3.25-1.22.65 1.64.24 2.84.12 3.14.76.83 1.22 1.89 1.22 3.19 0 4.55-2.77 5.55-5.41 5.85.43.37.8 1.09.8 2.2v3.24c0 .31.21.68.82.57A11.8 11.8 0 0 0 12 .5Z" />
+                  </svg>
                   <div><div class="fact-title">GitHub</div><div class="fact-sub">github.com/godlike0405</div></div>
                 </a>
                 <a class="fact fact-link" id="fact-linkedin" target="_blank" rel="noopener noreferrer">
                   <svg class="fact-img" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                    <path fill-rule="evenodd" d="M2 0h20a2 2 0 0 1 2 2v20a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2ZM5.3 3.2a2.1 2.1 0 1 0 0 4.2 2.1 2.1 0 0 0 0-4.2ZM3.5 9v11.5h3.6V9Zm5.8 0v11.5h3.6v-5.7c0-1.5.3-3 2.2-3s1.9 1.7 1.9 3.1v5.6h3.6v-6.3c0-3.1-.7-5.5-4.3-5.5-1.7 0-2.9.9-3.4 1.9V9Z" />
+                    <path id="linkedin-mark" fill-rule="evenodd" d="M2 0h20a2 2 0 0 1 2 2v20a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2ZM5.3 3.2a2.1 2.1 0 1 0 0 4.2 2.1 2.1 0 0 0 0-4.2ZM3.5 9v11.5h3.6V9Zm5.8 0v11.5h3.6v-5.7c0-1.5.3-3 2.2-3s1.9 1.7 1.9 3.1v5.6h3.6v-6.3c0-3.1-.7-5.5-4.3-5.5-1.7 0-2.9.9-3.4 1.9V9Z" />
                   </svg>
                   <div><div class="fact-title">LinkedIn</div><div class="fact-sub"></div></div>
                 </a>
@@ -166,17 +168,74 @@
 
     <!-- ============ CONTACT ============ -->
     <section id="contact" class="section-container">
-      <h2 class="section-title reveal">Let's Build Something</h2>
-      <div class="terminal contact-terminal reveal">
-        <div class="terminal-bar">
-          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
-          <span class="terminal-title">COMMS_CHANNEL // OPEN</span>
+      <h2 class="section-title reveal">Let's connect</h2>
+      <div class="contact-grid">
+        <div class="developer-card reveal">
+          <h3>Developer Stats</h3>
+          <p>Open to remote AI engineering and evaluation work.</p>
+          <div id="developer-stats"></div>
+          <h4>Connect With Me</h4>
+          <div class="social-links">
+            <a id="contact-github" aria-label="GitHub" title="GitHub" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#github-mark" /></svg>
+            </a>
+            <a id="contact-linkedin" aria-label="LinkedIn" title="LinkedIn" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#linkedin-mark" /></svg>
+            </a>
+            <a id="contact-email">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="4" width="20" height="16" rx="3" />
+                <path d="m3 6 9 7 9-7" />
+              </svg>
+              <span></span>
+            </a>
+          </div>
+          <h4 class="platform-heading">Coding Platforms</h4>
+          <div class="platform-links">
+            <a href="https://leetcode.com/" aria-label="LeetCode" title="LeetCode" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="3" stroke-linecap="round" aria-hidden="true">
+                <path stroke="#ffa116" d="m15 2-10 10q-2 2 0 4l5 5q3 3 7-1l1-1M9 8q4-4 9 1" />
+                <path stroke="#d1d5db" d="M11 14h10" />
+              </svg>
+            </a>
+            <a href="https://www.hackerrank.com/" aria-label="HackerRank" title="HackerRank" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#22c55e" d="M12 0 22.5 6v12L12 24 1.5 18V6Z" />
+                <path fill="white" d="M8 5 5.5 8h1.4v9h2.7v-4H14v3h-1.4l2.7 3 2.7-3h-1.4V7H14v3.7H9.6V8H11Z" />
+              </svg>
+            </a>
+            <a href="https://stackoverflow.com/" aria-label="Stack Overflow" title="Stack Overflow" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke-width="2" aria-hidden="true">
+                <path stroke="#a1a1aa" d="M4 15v7h16v-7" />
+                <path stroke="#fb923c" d="M7 18h10M7 14l10 1M8 10l10 2M10 6l9 4M13 2l8 6" />
+              </svg>
+            </a>
+          </div>
         </div>
-        <div class="contact-body">
-          <p><span class="prompt">&gt;</span> Open to senior AI / LLM engineering roles, RAG &amp; agent systems work, and evaluation contracts.</p>
-          <p class="muted"><span class="prompt">&gt;</span> Based in Singapore · Remote-friendly</p>
-          <div class="contact-actions" id="contact-actions"></div>
-        </div>
+        <form id="contact-form" class="reveal" aria-labelledby="contact-heading" method="post">
+          <h3 id="contact-heading">Let's Talk</h3>
+          <div class="contact-names">
+            <label>First Name<input name="firstName" autocomplete="given-name" placeholder="First name" required maxlength="60" pattern=".*\S.*" /></label>
+            <label>Last Name<input name="lastName" autocomplete="family-name" placeholder="Last name" required maxlength="60" pattern=".*\S.*" /></label>
+          </div>
+          <label>Email<input type="email" name="email" autocomplete="email" placeholder="Your email" required maxlength="254" /></label>
+          <fieldset>
+            <legend>Collaboration Type</legend>
+            <div class="contact-types">
+              <label><input type="radio" name="topic" value="Collaboration" required /><span>Collaboration</span></label>
+              <label><input type="radio" name="topic" value="Freelance" /><span>Freelance</span></label>
+              <label><input type="radio" name="topic" value="Project" /><span>Project</span></label>
+            </div>
+          </fieldset>
+          <label>Message<textarea name="message" placeholder="Your message" required maxlength="2000"></textarea></label>
+          <button type="submit" aria-describedby="contact-hint" disabled>
+            Send Message
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+              <path d="m2 9 20-7-7 20-4-9-9-4Zm9 4L22 2" />
+            </svg>
+          </button>
+          <p id="contact-hint">Your email app will open so you can review and send the message.</p>
+        </form>
       </div>
     </section>
   </main>
