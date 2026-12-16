@@ -12,7 +12,11 @@
   if (!ctx) return;
 
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
+  const dot = document.createElement("div");
+  dot.className = "cursor-dot";
+  dot.setAttribute("aria-hidden", "true");
+  document.body.append(dot);
 
   const ACCENT = { r: 6, g: 182, b: 212 };
   const STAR_COUNT = window.innerWidth < 768 ? 220 : 400;
@@ -41,16 +45,25 @@
     }));
   let stars = makeStars();
 
-  window.addEventListener("mousemove", (e) => {
+  function hideCursor() {
+    pointerActive = false;
+    document.documentElement.classList.remove("custom-cursor");
+  }
+
+  window.addEventListener("pointermove", (e) => {
     mouse.x = e.clientX;
     mouse.y = e.clientY;
+    if (!finePointer.matches || e.pointerType !== "mouse") return hideCursor();
+    dot.style.transform = `translate(${mouse.x}px, ${mouse.y}px)`;
     if (!pointerActive) {
       lagged.x = mouse.x;
       lagged.y = mouse.y;
       pointerActive = true;
+      document.documentElement.classList.add("custom-cursor");
     }
   });
-  document.addEventListener("mouseleave", () => (pointerActive = false));
+  document.addEventListener("pointerleave", hideCursor);
+  finePointer.addEventListener("change", hideCursor);
 
   window.addEventListener("resize", () => {
     w = canvas.width = window.innerWidth;
@@ -89,29 +102,16 @@
       ctx.fill();
     }
 
-    if (!finePointer || !pointerActive) return;
+    if (!pointerActive || reduceMotion) return;
 
     // orbiting particles
-    if (!reduceMotion) {
-      for (const o of orbiters) {
-        o.angle += o.speed;
-        ctx.beginPath();
-        ctx.arc(mouse.x + Math.cos(o.angle) * o.radius, mouse.y + Math.sin(o.angle) * o.radius, o.size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(${ACCENT.r}, ${ACCENT.g}, ${ACCENT.b}, 0.8)`;
-        ctx.fill();
-      }
+    for (const o of orbiters) {
+      o.angle += o.speed;
+      ctx.beginPath();
+      ctx.arc(mouse.x + Math.cos(o.angle) * o.radius, mouse.y + Math.sin(o.angle) * o.radius, o.size, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(${ACCENT.r}, ${ACCENT.g}, ${ACCENT.b}, 0.8)`;
+      ctx.fill();
     }
-
-    // glowing core dot
-    ctx.beginPath();
-    ctx.arc(mouse.x, mouse.y, 4, 0, Math.PI * 2);
-    ctx.fillStyle = "#ffffff";
-    ctx.shadowBlur = 15;
-    ctx.shadowColor = `rgba(${ACCENT.r}, ${ACCENT.g}, ${ACCENT.b}, 1)`;
-    ctx.fill();
-    ctx.shadowBlur = 0;
-
-    if (reduceMotion) return;
 
     // spawn trail particles proportional to pointer speed
     const dist = Math.hypot(mouse.x - lagged.x, mouse.y - lagged.y);

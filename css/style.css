@@ -74,6 +74,15 @@ main, .footer { position: relative; z-index: 10; }
   z-index: 0; pointer-events: none;
 }
 
+/* Keep the glowing dot above opaque content, including the photo and navbar. */
+html.custom-cursor, html.custom-cursor * { cursor: none !important; }
+.cursor-dot {
+  display: none; position: fixed; top: -4px; left: -4px; z-index: 101;
+  width: 8px; height: 8px; border-radius: 50%; pointer-events: none;
+  background: white; box-shadow: 0 0 2px var(--cyan), 0 0 15px var(--cyan);
+}
+.custom-cursor .cursor-dot { display: block; }
+
 /* ---------- Scroll progress ---------- */
 #scroll-progress {
   position: fixed; top: 0; left: 0; right: 0; height: 4px; z-index: 60;
@@ -143,10 +152,10 @@ main, .footer { position: relative; z-index: 10; }
 .btn-block { width: 100%; margin-top: 0.75rem; font-size: 0.75rem; }
 .btn-pill {
   border-radius: 999px; font-size: 0.7rem; letter-spacing: 0.15em; padding: 0.65rem 1.5rem;
-  background: rgba(6, 182, 212, 0.1); border: 1px solid rgba(6, 182, 212, 0.5); color: var(--cyan-light);
+  background: #581c87; border: 1px solid var(--purple); color: #faf5ff;
 }
 .btn-pill span { font-size: 0.9rem; transition: transform 0.4s; }
-.btn-pill:hover:not(:disabled) { background: rgba(6, 182, 212, 0.2); box-shadow: 0 0 20px rgba(6, 182, 212, 0.3); }
+.btn-pill:hover:not(:disabled) { background: #6b21a8; box-shadow: 0 0 20px rgba(168, 85, 247, 0.4); }
 .btn-pill:hover:not(:disabled) span { transform: rotate(180deg); }
 .btn-pill:disabled { opacity: 0.6; cursor: not-allowed; }
 
@@ -173,7 +182,7 @@ main, .footer { position: relative; z-index: 10; }
 @keyframes pulse { 50% { opacity: 0.5; } }
 
 .avatar-wrap { margin-bottom: 1.5rem; }
-/* dashed orbit ring + small planet circling the universe avatar */
+/* dashed orbit ring + small planet circling the avatar */
 .avatar-orbit {
   position: absolute; inset: -16px; border-radius: 50%; pointer-events: none;
   border: 1px dashed rgba(34, 211, 238, 0.28);
