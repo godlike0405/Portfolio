@@ -17,6 +17,13 @@
   /* ---------- static links ---------- */
   $$("[data-resume]").forEach((a) => (a.href = PROFILE.resume));
   $("#fact-github").href = PROFILE.github;
+  const linkedin = $("#fact-linkedin");
+  if (PROFILE.linkedin) {
+    linkedin.href = PROFILE.linkedin;
+    linkedin.querySelector(".fact-sub").textContent = PROFILE.name;
+  } else {
+    linkedin.remove();
+  }
   $("#year").textContent = new Date().getFullYear();
 
   /* ---------- smooth scroll + mobile menu ---------- */
