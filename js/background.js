@@ -1,9 +1,8 @@
 /* =========================================================
-   Background canvas: parallax starfield + glowing cursor
+   Transparent canvas for the glowing cursor
    - white glowing dot at the pointer
    - three cyan particles orbiting the pointer
    - cyan particle trail that grows with pointer speed
-   - translucent clear each frame for a soft motion-blur
    ========================================================= */
 (function () {
   const canvas = document.getElementById("fluid-bg");
@@ -19,7 +18,6 @@
   document.body.append(dot);
 
   const ACCENT = { r: 6, g: 182, b: 212 };
-  const STAR_COUNT = window.innerWidth < 768 ? 220 : 400;
 
   let w = (canvas.width = window.innerWidth);
   let h = (canvas.height = window.innerHeight);
@@ -27,6 +25,7 @@
   const mouse = { x: w / 2, y: h / 2 };
   const lagged = { x: w / 2, y: h / 2 };
   let pointerActive = false;
+  let frameId;
 
   const orbiters = [
     { angle: 0, radius: 20, speed: 0.15, size: 3 },
@@ -35,18 +34,12 @@
   ];
   const trail = [];
 
-  const makeStars = () =>
-    Array.from({ length: STAR_COUNT }, () => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      size: Math.random() * 1.5 + 0.2,
-      depth: Math.random() * 0.8 + 0.2,
-      alpha: Math.random() * 0.6 + 0.1,
-    }));
-  let stars = makeStars();
-
   function hideCursor() {
+    if (!pointerActive) return;
     pointerActive = false;
+    cancelAnimationFrame(frameId);
+    trail.length = 0;
+    ctx.clearRect(0, 0, w, h);
     document.documentElement.classList.remove("custom-cursor");
   }
 
@@ -60,6 +53,7 @@
       lagged.y = mouse.y;
       pointerActive = true;
       document.documentElement.classList.add("custom-cursor");
+      if (!reduceMotion) frameId = requestAnimationFrame(frame);
     }
   });
   document.addEventListener("pointerleave", hideCursor);
@@ -68,41 +62,20 @@
   window.addEventListener("resize", () => {
     w = canvas.width = window.innerWidth;
     h = canvas.height = window.innerHeight;
-    stars = makeStars();
   });
 
-  let t = 0;
   let last = 0;
 
   function frame(now) {
-    requestAnimationFrame(frame);
+    frameId = requestAnimationFrame(frame);
     if (document.hidden) return;
     if (now - last < 15) return; // ~60fps cap
     last = now;
-    t += 0.01;
+    ctx.clearRect(0, 0, w, h);
 
-    // soft clear -> motion blur
-    ctx.fillStyle = "rgba(5, 5, 5, 0.15)";
-    ctx.fillRect(0, 0, w, h);
-
-    // parallax offset driven by pointer position
+    // Drift the trail slightly toward the center of the viewport.
     const px = (mouse.x - w / 2) * 0.05;
     const py = (mouse.y - h / 2) * 0.05;
-
-    // stars
-    for (const s of stars) {
-      let x = (s.x - px * s.depth) % w;
-      let y = (s.y - py * s.depth) % h;
-      if (x < 0) x += w;
-      if (y < 0) y += h;
-      const twinkle = reduceMotion ? 1 : Math.sin(t * 5 + s.x) * 0.3 + 0.7;
-      ctx.beginPath();
-      ctx.arc(x, y, s.size, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(255, 255, 255, ${s.alpha * twinkle})`;
-      ctx.fill();
-    }
-
-    if (!pointerActive || reduceMotion) return;
 
     // orbiting particles
     for (const o of orbiters) {
@@ -145,9 +118,4 @@
       ctx.fill();
     }
   }
-
-  // paint solid background once so the first frames aren't transparent
-  ctx.fillStyle = "#050505";
-  ctx.fillRect(0, 0, w, h);
-  requestAnimationFrame(frame);
 })();

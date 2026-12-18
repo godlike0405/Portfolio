@@ -17,13 +17,22 @@
 </head>
 <body>
   <!-- Boot screen -->
-  <div id="boot" aria-hidden="true">
-    <h1 class="boot-logo">MICHAEL<span>.LEE</span></h1>
-    <p class="boot-status">SYSTEM INITIALIZING...</p>
+  <div id="boot" role="status" aria-label="Loading Michael Lee’s portfolio">
+    <img src="assets/loading-cats.svg" width="600" height="330" fetchpriority="high"
+         alt="A laughing developer cat typing beside a waving golden lucky cat" />
   </div>
 
-  <!-- Starfield + cursor canvas -->
+  <div class="night-sky" aria-hidden="true">
+    <canvas id="stars"></canvas>
+    <canvas id="stardust"></canvas>
+  </div>
   <canvas id="fluid-bg" aria-hidden="true"></canvas>
+  <button id="sky-toggle" type="button" aria-label="Pause background animation" hidden>
+    <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+      <path class="pause-icon" d="M3 2h3v12H3zm7 0h3v12h-3z" />
+      <path class="play-icon" d="M4 1.5 14 8 4 14.5Z" />
+    </svg>
+  </button>
 
   <!-- Scroll progress -->
   <div id="scroll-progress" aria-hidden="true"></div>
@@ -31,7 +40,7 @@
   <!-- ============ NAVBAR ============ -->
   <nav id="navbar">
     <div class="nav-inner">
-      <a href="#home" class="nav-logo" data-scroll>MICHAEL<span>.LEE</span></a>
+      <a href="#home" class="nav-logo" data-scroll><img src="assets/wordmark.svg" alt="Michael.Lee" width="168" height="48" /></a>
       <div class="nav-links">
         <a href="#home" data-scroll data-nav="home">HOME<i></i></a>
         <a href="#technologies" data-scroll data-nav="technologies">STACK<i></i></a>
@@ -245,6 +254,7 @@
     <span class="muted">Senior AI &amp; Software Engineer · Singapore</span>
   </footer>
 
+  <script src="js/sky.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/three@0.158.0/build/three.min.js" defer></script>
   <script src="js/data.js" defer></script>
   <script src="js/background.js" defer></script>

@@ -35,11 +35,13 @@ All text lives in `js/data.js`:
 index.html          page structure
 css/style.css       all styles
 js/data.js          content
-js/background.js    starfield + glowing cursor with orbit and particle trail
+js/sky.js           animated stars, orbital trails and play/pause control
+js/background.js    glowing cursor with orbit and particle trail
 js/sphere.js        three.js wireframe sphere behind the avatar
 js/avatar.js        previous spiral-galaxy avatar (unused)
 js/main.js          navbar, bio typer, rendering, scroll effects
 assets/avatar.jpg   profile photo
+assets/loading-cats.svg   animated developer and lucky cats on the loading screen
 assets/kitten-typing.gif  previous avatar (unused)
 assets/avatar.svg   "ML" badge (favicon)
 ```

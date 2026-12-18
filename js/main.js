@@ -8,12 +8,6 @@
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  /* ---------- boot screen ---------- */
-  const boot = $("#boot");
-  const hideBoot = () => boot && boot.classList.add("done");
-  window.addEventListener("load", () => setTimeout(hideBoot, reduceMotion ? 0 : 500));
-  setTimeout(hideBoot, 3500); // safety net if a CDN is slow
-
   /* ---------- static links ---------- */
   $$("[data-resume]").forEach((a) => (a.href = PROFILE.resume));
   $("#fact-github").href = PROFILE.github;
@@ -122,8 +116,15 @@
     bioIndex = (bioIndex + 1) % BIOS.length;
     typeBio(BIOS[bioIndex]);
   });
-  // start typing once the boot screen is gone
-  setTimeout(() => typeBio(BIOS[0]), reduceMotion ? 0 : 900);
+
+  /* ---------- boot screen ---------- */
+  // This deferred script runs after parsing. Count time already spent loading.
+  const boot = $("#boot");
+  setTimeout(() => {
+    boot.classList.add("done");
+    setTimeout(() => boot.remove(), reduceMotion ? 0 : 360);
+    typeBio(BIOS[0]);
+  }, reduceMotion ? 0 : Math.max(0, 1700 - performance.now()));
 
   /* ---------- technologies ---------- */
   const fallbackTile = (name) => {
