@@ -1,5 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 266 76" fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
   <title>Michael.Lee</title>
+  <view id="hero" viewBox="0 0 266 58"/>
+  <style>
+    #hero:target ~ g .underline { display: none; }
+    #hero:target ~ g .surname { stroke: #fff; }
+  </style>
   <g transform="rotate(-2 133 38)">
     <!-- Michael -->
     <path d="M10 46C13 34 24 11 29 11C34 11 22 40 26 40S46 10 51 11C55 12 30 60 51 43L59 34"/>
@@ -8,13 +13,15 @@
     <path d="M83 32C86 22 69 30 69 41C69 50 83 46 92 33L105 11M91 34L86 46C92 36 102 26 105 29C108 32 97 55 113 39"/>
     <path d="M131 32C127 22 110 34 112 43C114 53 130 34 132 29C122 50 132 49 140 39"/>
     <path stroke-width="5.9" d="M140 39C154 39 159 23 149 27C140 30 135 45 144 46C158 48 186 7 174 9C164 11 149 58 170 41"/>
-    <g stroke="#22d3ee">
+    <g class="surname" stroke="#22d3ee">
       <!-- .Lee -->
       <path d="M179 44L180 43" stroke-width="8"/>
       <path d="M191 31C209 32 220 9 210 10C199 11 201 37 189 46C205 39 208 51 218 40"/>
       <path stroke-width="5.9" d="M218 39C233 40 238 23 228 27C217 31 213 47 224 46C230 46 236 42 240 36M240 39C255 40 259 23 249 27C238 31 234 46 245 46Q252 46 260 38"/>
     </g>
-    <path d="M5 64Q73 51 165 56" stroke-width="5.5"/>
-    <path d="M184 56Q227 56 258 62" stroke="#22d3ee" stroke-width="5.5"/>
+    <g class="underline" stroke-width="5.5">
+      <path d="M5 64Q73 51 165 56"/>
+      <path d="M184 56Q227 56 258 62" stroke="#22d3ee"/>
+    </g>
   </g>
 </svg>

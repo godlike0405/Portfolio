@@ -124,7 +124,7 @@
     boot.classList.add("done");
     setTimeout(() => boot.remove(), reduceMotion ? 0 : 360);
     typeBio(BIOS[0]);
-  }, reduceMotion ? 0 : Math.max(0, 1700 - performance.now()));
+  }, reduceMotion ? 0 : Math.max(0, 3500 - performance.now()));
 
   /* ---------- technologies ---------- */
   const fallbackTile = (name) => {

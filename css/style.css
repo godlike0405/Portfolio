@@ -220,10 +220,10 @@ html.custom-cursor, html.custom-cursor * { cursor: none !important; }
 }
 
 .hero-name {
-  margin: 0 0 0.25rem; text-align: center; font-weight: 700;
-  font-size: clamp(2.5rem, 7vw, 5rem); letter-spacing: 0.05em; line-height: 1.1;
-  text-shadow: 0 0 40px rgba(6, 182, 212, 0.3);
+  width: min(90vw, 34rem); margin: 0 0 0.5rem;
+  filter: drop-shadow(0 0 1rem rgba(255, 255, 255, 0.15));
 }
+.hero-name img { display: block; width: 100%; height: auto; aspect-ratio: 266 / 58; }
 .hero-role {
   margin: 0 0 2rem; text-align: center; color: var(--cyan-light); font-family: var(--mono);
   font-size: 0.9rem; letter-spacing: 0.3em; font-weight: 700;
