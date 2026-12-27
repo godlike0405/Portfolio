@@ -1,0 +1,59 @@
+/* Keep the full profile available before any scroll reveals have fired. */
+@page { margin: 15mm; }
+*, *::before, *::after {
+  animation: none !important; transition: none !important;
+  background: transparent !important; color: #111 !important;
+  -webkit-text-fill-color: currentColor !important;
+  box-shadow: none !important; text-shadow: none !important; filter: none !important;
+  backdrop-filter: none !important; transform: none !important;
+}
+body { font-size: 10pt; overflow: visible; }
+#boot, #navbar, #scroll-progress, #sky-toggle, .night-sky, #fluid-bg, .cursor-dot,
+#profile-sphere, .avatar-wrap, .status-pill, .hero-ctas, .scroll-hint, .terminal,
+#bio-btn, .timeline-line, .tl-icon, .cred-icon, .project-halo, .project-image,
+.tech-tile, .bar, .project-actions .primary, #contact-form, .platform-links,
+.developer-card h4, .social-links a:not(#contact-email), #developer-stats,
+main button, main input, body > a, main [role="status"], .footer { display: none !important; }
+.hero-name img { filter: brightness(0) !important; }
+#home, .section-container, #contact { min-height: 0; height: auto; padding: 0; margin: 0 0 1rem; }
+.hero-name { width: 13rem; }
+.hero-role, .stats, .section-title, .section-head, .about-summary,
+.projects-intro, #contact .section-title { margin: 0 auto 0.75rem; }
+.section-title { font-size: 17pt; }
+.section-sub, .projects-intro, .about-summary { font-size: 10pt; }
+.reveal, .tech-item, .project-card { opacity: 1; }
+.tech-grid, .cred-grid { grid-template-columns: repeat(2, 1fr); gap: 0.75rem; }
+.tech-col { align-items: start; }
+.tech-cat { margin-bottom: 0.25rem; font-size: 11pt; }
+.tech-tiles, .chips { display: flex; flex-wrap: wrap; gap: 0.2rem 0.6rem; }
+.chip, .tech-name { padding: 0; margin: 0; }
+.extra-skills, .credentials { margin-top: 1rem; }
+#arsenal, .fact-list { display: grid; gap: 0.7rem; grid-template-columns: repeat(3, 1fr); }
+.arsenal-group + .arsenal-group, .side-divider { margin-top: 0; }
+.card-heading { margin: 0.5rem 0; }
+.arsenal-group h4 { margin-bottom: 0.5rem; }
+.bar-name { font-size: 9pt; }
+.side-divider { padding-top: 0.5rem; }
+.fact-list { grid-template-columns: repeat(2, 1fr); gap: 0.25rem; }
+.fact { padding: 0.3rem; }
+.fact-icon, .fact-img { display: none; }
+.tl-points { line-height: 1.45; font-size: 10pt; }
+.tl-tech, .tl-points { margin-top: 0.45rem; }
+.tl-points li + li { margin-top: 0.25rem; }
+.project-tags, .developer-card h3 { display: none; }
+.developer-card { border: none; }
+.developer-card p { margin: 0 0 0.5rem; }
+#contact { break-inside: avoid; }
+.about-grid, .timeline-items, .project-grid, .contact-grid { display: block; }
+.about-side { position: static; }
+.cred-item { grid-column: span 1; }
+.tl-item, .project-card, .project-inner, .cred-card { height: auto; display: block; }
+.tl-item, .project-head, .project-body, .project-actions, .developer-card { padding: 0; }
+.glass-card, .project-inner { padding: 0.65rem; margin-bottom: 0.75rem; overflow: visible; }
+.tl-item, .cred-item, .project-card, .tech-col, .arsenal-group, .fact-list { break-inside: avoid; }
+h1, h2, h3, h4 { break-after: avoid; }
+.project-actions { margin-top: 0.5rem; }
+.proj-btn.dark { padding: 0; border: none; text-align: left; overflow-wrap: anywhere; }
+.proj-btn.dark::after { content: " " attr(href); }
+.social-links { justify-content: flex-start; }
+#contact-email { padding: 0; height: auto; }
