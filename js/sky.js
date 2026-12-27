@@ -26,7 +26,14 @@
   }
   const motes = [], nearStars = [];
   let w, h, radiusY, centerY, scale, frameId, lastFrame, elapsed = 0;
-  let playing = !reduced.matches;
+  const pauseKey = "portfolio.sky.paused";
+  let pausedByVisitor = false;
+  try {
+    pausedByVisitor = localStorage.getItem(pauseKey) === "1";
+  } catch {
+    // Local files and privacy settings may disable storage.
+  }
+  let playing = !reduced.matches && !pausedByVisitor;
   const toggle = document.getElementById("sky-toggle");
 
   // Reuse a soft glow instead of applying a blur to each moving star every frame.
@@ -235,10 +242,17 @@
   toggle.hidden = false;
   toggle.addEventListener("click", () => {
     playing = !playing;
+    pausedByVisitor = !playing;
+    try {
+      if (pausedByVisitor) localStorage.setItem(pauseKey, "1");
+      else localStorage.removeItem(pauseKey);
+    } catch {
+      // Keep the current choice for this visit.
+    }
     updateMotion();
   });
   reduced.addEventListener("change", () => {
-    playing = !reduced.matches;
+    playing = !reduced.matches && !pausedByVisitor;
     updateMotion();
   });
   document.addEventListener("visibilitychange", updateMotion);
