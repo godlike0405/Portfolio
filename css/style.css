@@ -137,10 +137,14 @@ html.custom-cursor, html.custom-cursor * { cursor: none !important; }
 .nav-links a.active { color: var(--cyan-light); }
 .nav-links a.active i { transform: scaleX(1); opacity: 1; }
 .nav-toggle {
+  min-width: 2.75rem; min-height: 2.75rem;
   display: none; background: none; border: 0; color: #d1d5db; font-size: 1.5rem; cursor: pointer;
 }
 .nav-mobile {
   display: none; padding: 0.5rem 1rem 1rem;
+  max-height: calc(100vh - 4rem);
+  max-height: calc(100dvh - 4rem);
+  overflow-y: auto; overscroll-behavior: contain;
   background: rgba(5, 5, 5, 0.97); border-top: 1px solid rgba(6, 182, 212, 0.2);
 }
 .nav-mobile a:not(.btn-outline) {

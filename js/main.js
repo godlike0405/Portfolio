@@ -28,8 +28,20 @@
   const setMenu = (open) => {
     navbar.classList.toggle("open", open);
     toggle.textContent = open ? "✕" : "☰";
+    toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu");
     toggle.setAttribute("aria-expanded", String(open));
   };
+  function dismissOutside(event) {
+    if (navbar.classList.contains("open") && !navbar.contains(event.target)) setMenu(false);
+  }
+  document.addEventListener("pointerdown", dismissOutside);
+  document.addEventListener("focusin", dismissOutside);
+  document.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !navbar.classList.contains("open")) return;
+    setMenu(false);
+    toggle.focus();
+  });
+  window.matchMedia("(max-width: 860px)").addEventListener("change", () => setMenu(false));
   toggle.addEventListener("click", () => setMenu(!navbar.classList.contains("open")));
   // Avoid a second scroll adjustment as the sections above a saved position fill in.
   if (location.hash) {
