@@ -295,6 +295,26 @@
   contactEmail.href = `mailto:${PROFILE.email}`;
   $("span", contactEmail).textContent = PROFILE.email;
 
+  if (PROFILE.email) {
+    const copy = $("#copy-email");
+    const status = $("#copy-status");
+    $(".copy-address").hidden = false;
+    copy.addEventListener("click", async () => {
+      status.textContent = "";
+      try {
+        await navigator.clipboard.writeText(PROFILE.email);
+        status.textContent = "Email copied.";
+      } catch {
+        const range = document.createRange();
+        range.selectNodeContents($("span", contactEmail));
+        const selection = window.getSelection();
+        selection.removeAllRanges();
+        selection.addRange(range);
+        status.textContent = "Address selected. Use your device’s Copy command.";
+      }
+    });
+  }
+
   const form = $("#contact-form");
   const message = form.elements.message;
   $("button", form).disabled = !PROFILE.email;
