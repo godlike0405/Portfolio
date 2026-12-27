@@ -72,20 +72,37 @@
   })();
 
   /* ---------- active nav link ---------- */
-  const sectionIds = ["home", "technologies", "about", "projects", "contact"];
-  const navObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (!entry.isIntersecting) return;
-        $$("[data-nav]").forEach((a) => a.classList.toggle("active", a.dataset.nav === entry.target.id));
-      });
-    },
-    { rootMargin: "-20% 0px -70% 0px", threshold: 0 }
-  );
-  sectionIds.forEach((id) => {
-    const el = document.getElementById(id);
-    if (el) navObserver.observe(el);
-  });
+  const navLinks = $$("[data-nav]");
+  const sections = $$("main > section[id]");
+  const navBarRow = $(".nav-inner");
+  let currentSection;
+  let navFrame;
+  function updateSection() {
+    navFrame = null;
+    const marker = Math.max(navBarRow.offsetHeight + 1, window.innerHeight * 0.25);
+    const atEnd = window.scrollY > 0 &&
+      window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 1;
+    let current = sections[0];
+    for (const section of sections) {
+      if (!atEnd && section.getBoundingClientRect().top > marker) break;
+      current = section;
+    }
+    if (current === currentSection) return;
+    currentSection = current;
+    navLinks.forEach((link) => {
+      const active = link.dataset.nav === current.id;
+      link.classList.toggle("active", active);
+      if (active) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    });
+  }
+  function scheduleSection() {
+    if (navFrame == null) navFrame = requestAnimationFrame(updateSection);
+  }
+  window.addEventListener("scroll", scheduleSection, { passive: true });
+  window.addEventListener("resize", scheduleSection);
+  if (window.ResizeObserver) new ResizeObserver(scheduleSection).observe(document.body);
+  scheduleSection();
 
   /* ---------- hero stats ---------- */
   $("#stats").innerHTML = STATS.map(
@@ -326,6 +343,11 @@
   });
 
   /* ---------- scroll reveal ---------- */
+  const revealItems = $$(".reveal, .tech-tiles, .arsenal, .project-card");
+  if (!window.IntersectionObserver) {
+    revealItems.forEach((item) => item.classList.add("in"));
+    return;
+  }
   const revealObserver = new IntersectionObserver(
     (entries, obs) => {
       entries.forEach((entry) => {
@@ -336,5 +358,5 @@
     },
     { threshold: 0.15 }
   );
-  $$(".reveal, .tech-tiles, .arsenal, .project-card").forEach((el) => revealObserver.observe(el));
+  revealItems.forEach((el) => revealObserver.observe(el));
 })();
