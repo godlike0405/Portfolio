@@ -82,35 +82,40 @@
   const bioText = $("#bio-text");
   const bioCaret = $("#bio-caret");
   const bioBtn = $("#bio-btn");
+  const bioMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const readable = $("#bio-readable");
   let bioIndex = 0;
   let typing = false;
-  let timer = null;
+  let timer;
+
+  function finishBio() {
+    clearTimeout(timer);
+    bioText.innerHTML = BIOS[bioIndex];
+    bioCaret.classList.add("hidden");
+    typing = false;
+    bioBtn.removeAttribute("aria-disabled");
+  }
 
   function typeBio(html, speed = 25) {
     clearTimeout(timer);
-    const plain = html.replace(/<[^>]+>/g, "");
-    if (reduceMotion) {
-      bioText.innerHTML = html;
-      bioCaret.classList.add("hidden");
-      return;
-    }
+    readable.innerHTML = html;
+    if (bioMotion.matches) return finishBio();
+    const letters = Array.from(readable.textContent);
     typing = true;
-    bioBtn.disabled = true;
+    bioBtn.setAttribute("aria-disabled", "true");
     bioCaret.classList.remove("hidden");
+    bioText.textContent = "";
     let i = 0;
-    const step = () => {
-      if (i <= plain.length) {
-        bioText.textContent = plain.slice(0, i++);
-        timer = setTimeout(step, speed);
-      } else {
-        bioText.innerHTML = html; // swap in the highlighted version
-        bioCaret.classList.add("hidden");
-        typing = false;
-        bioBtn.disabled = false;
-      }
-    };
+    function step() {
+      if (i === letters.length) return finishBio();
+      bioText.textContent += letters[i++];
+      timer = setTimeout(step, speed);
+    }
     step();
   }
+  bioMotion.addEventListener("change", () => {
+    if (typing && bioMotion.matches) finishBio();
+  });
   bioBtn.addEventListener("click", () => {
     if (typing) return;
     bioIndex = (bioIndex + 1) % BIOS.length;
@@ -123,7 +128,7 @@
   setTimeout(() => {
     boot.classList.add("done");
     setTimeout(() => boot.remove(), reduceMotion ? 0 : 360);
-    typeBio(BIOS[0]);
+    typeBio(BIOS[bioIndex]);
   }, reduceMotion ? 0 : Math.max(0, 3500 - performance.now()));
 
   /* ---------- technologies ---------- */
