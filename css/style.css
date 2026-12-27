@@ -561,7 +561,7 @@ html.custom-cursor, html.custom-cursor * { cursor: none !important; }
 .project-halo {
   position: absolute; inset: -0.25rem; border-radius: 0.9rem; z-index: 0;
   background: linear-gradient(to bottom right, rgba(245, 158, 11, 0.6), rgba(14, 165, 233, 0.6), rgba(107, 114, 128, 0.6));
-  filter: blur(24px); opacity: 0; transform: scale(1.1);
+  filter: blur(24px); opacity: 0; transform: scale(1.05);
   transition: opacity 0.5s, transform 0.5s;
 }
 .project-card:hover .project-halo { opacity: 1; transform: scale(1); }

@@ -322,7 +322,20 @@
 
   /* ---------- projects ---------- */
   // descriptions may contain <span class='gradient-highlight'> markup (trusted, from data.js)
-  $("#project-grid").innerHTML = PROJECTS.map((p, i) => {
+  const projectGrid = $("#project-grid");
+  // Image errors do not bubble. Capture them before assigning the card markup.
+  projectGrid.addEventListener("error", (event) => {
+    const image = event.target;
+    if (image.matches(".proj-tag-icon")) {
+      const badge = document.createElement("span");
+      badge.className = "proj-badge";
+      badge.textContent = image.alt;
+      image.replaceWith(badge);
+    } else if (image.matches(".project-image img")) {
+      image.closest(".project-image").remove();
+    }
+  }, true);
+  projectGrid.innerHTML = PROJECTS.map((p, i) => {
     const tags = p.tags
       .slice(0, 6)
       .map((t) =>
@@ -338,7 +351,7 @@
       <div class="project-halo" aria-hidden="true"></div>
       <div class="project-inner">
         <div class="project-image">
-          <img src="${esc(p.image)}" alt="${esc(p.title)} repository preview" loading="lazy" onerror="this.parentNode.classList.add('no-img');this.remove()" />
+          <img src="${esc(p.image)}" alt="${esc(p.title)} repository preview" loading="lazy" />
           <div class="project-image-fade"></div>
         </div>
         <div class="project-head">
@@ -353,8 +366,8 @@
           ${detail("Where It Meets My Work", p.connection)}
         </div>
         <div class="project-actions">
-          ${p.demoUrl ? `<a class="proj-btn primary" href="${esc(p.demoUrl)}" target="_blank" rel="noopener noreferrer">${esc(p.demoLabel || "Live Demo")}</a>` : ""}
-          ${p.githubUrl ? `<a class="proj-btn dark" href="${esc(p.githubUrl)}" target="_blank" rel="noopener noreferrer">GitHub</a>` : ""}
+          ${p.demoUrl ? `<a class="proj-btn primary" aria-label="${esc(p.demoLabel || "Live Demo")} for ${esc(p.title)}" href="${esc(p.demoUrl)}" target="_blank" rel="noopener noreferrer">${esc(p.demoLabel || "Live Demo")}</a>` : ""}
+          ${p.githubUrl ? `<a class="proj-btn dark" aria-label="GitHub repository for ${esc(p.title)}" href="${esc(p.githubUrl)}" target="_blank" rel="noopener noreferrer">GitHub</a>` : ""}
         </div>
       </div>
     </article>`;
