@@ -16,7 +16,7 @@ Open `index.html` in a browser. Or serve the folder with any static server, for 
 
 ## Editing content
 
-All text lives in `js/data.js`:
+Edit the interactive profile in `js/data.js`. When changing the name, role, contact details or CV path, also update the short `<noscript>` profile in `index.html`. It gives visitors a way to reach you when scripts are disabled.
 
 | Constant | What it controls |
 | --- | --- |
