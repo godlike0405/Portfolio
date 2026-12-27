@@ -189,7 +189,7 @@
       a.style.setProperty("--i", i);
       a.innerHTML = `
         <div class="tech-inner">
-          <div class="tech-tile"><span class="tech-glow"></span></div>
+          <div class="tech-tile" aria-hidden="true"><span class="tech-glow"></span></div>
           <span class="tech-name">${esc(item.name)}</span>
         </div>`;
       const tile = $(".tech-tile", a);
@@ -209,6 +209,45 @@
     techGrid.appendChild(col);
   });
   $("#extra-chips").innerHTML = EXTRA_SKILLS.map((s) => `<span class="chip">${esc(s)}</span>`).join("");
+
+  const search = $("#tech-query");
+  const technologyGroups = $$(".tech-col", techGrid).map((column) => ({
+    column,
+    category: $(".tech-cat", column).textContent.toLowerCase(),
+    links: $$(".tech-item", column),
+  }));
+  const chips = $$("#extra-chips .chip");
+  function filterSkills() {
+    const query = search.value.trim().toLowerCase();
+    let count = 0;
+    techGrid.classList.toggle("filtered", !!query);
+    for (const { column, category, links } of technologyGroups) {
+      let matches = 0;
+      for (const link of links) {
+        const name = $(".tech-name", link).textContent.toLowerCase();
+        link.hidden = !category.includes(query) && !name.includes(query);
+        if (!link.hidden) matches++;
+      }
+      column.hidden = matches === 0;
+      count += matches;
+    }
+    for (const chip of chips) {
+      chip.hidden = !chip.textContent.toLowerCase().includes(query);
+      if (!chip.hidden) count++;
+    }
+    $(".extra-skills").hidden = chips.every((chip) => chip.hidden);
+    $("#tech-count").textContent = !query ? "" : count === 0 ? "No matches. Try another term."
+      : `${count} ${count === 1 ? "match" : "matches"}`;
+  }
+  search.addEventListener("input", filterSkills);
+  search.addEventListener("keydown", (event) => {
+    if (event.key !== "Escape" || !search.value) return;
+    event.preventDefault();
+    search.value = "";
+    filterSkills();
+  });
+  $(".tech-search").hidden = false;
+  filterSkills();
 
   /* ---------- about ---------- */
   $("#about-summary").textContent = PROFILE.summary;
