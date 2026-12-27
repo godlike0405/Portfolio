@@ -2,11 +2,17 @@
    Hero: wireframe "neural core" sphere (three.js)
    Rotates slowly and tilts toward the pointer.
    ========================================================= */
-(function () {
+if (typeof THREE !== "undefined") {
+  startHeroSphere();
+} else {
+  document.getElementById("three-library").addEventListener("load", startHeroSphere, { once: true });
+}
+
+function startHeroSphere() {
   const host = document.getElementById("profile-sphere");
   if (!host || typeof THREE === "undefined") return;
 
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
   let renderer;
   try {
@@ -58,26 +64,38 @@
     my = -(e.clientY / window.innerHeight) * 2 + 1;
   });
 
-  // pause rendering while the hero is off-screen
   let visible = true;
-  new IntersectionObserver(([entry]) => (visible = entry.isIntersecting)).observe(host);
-
+  let frame = null;
   let t = 0;
   function animate() {
-    requestAnimationFrame(animate);
-    if (!visible || document.hidden) return;
-    t += reduceMotion ? 0.002 : 0.01;
+    t += 0.01;
     material.uniforms.uTime.value = t;
     mesh.rotation.y += 0.002 + (mx * 0.5 - mesh.rotation.y) * 0.05;
     mesh.rotation.x += (my * 0.5 - mesh.rotation.x) * 0.05;
     renderer.render(scene, camera);
+    frame = requestAnimationFrame(animate);
   }
-  animate();
+  function updateRendering() {
+    cancelAnimationFrame(frame);
+    if (!visible || document.hidden) return;
+    if (reduceMotion.matches) renderer.render(scene, camera);
+    else frame = requestAnimationFrame(animate);
+  }
+  if (window.IntersectionObserver) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      updateRendering();
+    }).observe(host);
+  }
+  document.addEventListener("visibilitychange", updateRendering);
+  reduceMotion.addEventListener("change", updateRendering);
+  updateRendering();
 
   window.addEventListener("resize", () => {
     ({ w, h } = size());
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h);
+    updateRendering();
   });
-})();
+}
