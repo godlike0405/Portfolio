@@ -58,18 +58,28 @@
   /* ---------- navbar background + scroll progress ---------- */
   const progress = $("#scroll-progress");
   let progTarget = 0, progCurrent = 0;
-  const onScroll = () => {
+  let progressFrame = null;
+  function tickProgress() {
+    const delta = progTarget - progCurrent;
+    if (reduceMotion || Math.abs(delta) < 0.0001) {
+      progCurrent = progTarget;
+      progressFrame = null;
+    } else {
+      progCurrent += delta * 0.12;
+      progressFrame = requestAnimationFrame(tickProgress);
+    }
+    progress.style.transform = `scaleX(${progCurrent.toFixed(4)})`;
+  }
+  function onScroll() {
     navbar.classList.toggle("scrolled", window.scrollY > 20);
     const max = document.documentElement.scrollHeight - window.innerHeight;
-    progTarget = max > 0 ? window.scrollY / max : 0;
-  };
+    progTarget = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    if (progressFrame === null) progressFrame = requestAnimationFrame(tickProgress);
+  }
   window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+  if (window.ResizeObserver) new ResizeObserver(onScroll).observe(document.body, { box: "border-box" });
   onScroll();
-  (function tickProgress() {
-    progCurrent += (progTarget - progCurrent) * (reduceMotion ? 1 : 0.12);
-    progress.style.transform = `scaleX(${progCurrent.toFixed(4)})`;
-    requestAnimationFrame(tickProgress);
-  })();
 
   /* ---------- active nav link ---------- */
   const navLinks = $$("[data-nav]");
