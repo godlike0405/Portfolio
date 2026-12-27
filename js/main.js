@@ -31,15 +31,17 @@
     toggle.setAttribute("aria-expanded", String(open));
   };
   toggle.addEventListener("click", () => setMenu(!navbar.classList.contains("open")));
-  $$("[data-scroll]").forEach((a) =>
-    a.addEventListener("click", (e) => {
-      const target = $(a.getAttribute("href"));
-      if (!target) return;
-      e.preventDefault();
-      target.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
-      setMenu(false);
-    })
-  );
+  // Avoid a second scroll adjustment as the sections above a saved position fill in.
+  if (location.hash) {
+    document.documentElement.style.overflowAnchor = "none";
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      document.documentElement.style.removeProperty("overflow-anchor");
+    }));
+  }
+  // Native fragment navigation keeps history, modified clicks and keyboard behavior.
+  $$("[data-scroll]").forEach((link) => {
+    link.addEventListener("click", () => setMenu(false));
+  });
 
   /* ---------- navbar background + scroll progress ---------- */
   const progress = $("#scroll-progress");
