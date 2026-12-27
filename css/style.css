@@ -660,6 +660,11 @@ html.custom-cursor, html.custom-cursor * { cursor: none !important; }
   width: 100%; margin-top: 0.5rem; padding: 0.8rem 1rem; line-height: 1.4; vertical-align: top;
 }
 #contact-form textarea { min-height: 6rem; resize: vertical; }
+#message-budget, #message-warning {
+  display: block; margin-top: 0.4rem; text-align: right; font-size: 0.75rem;
+}
+#message-warning { color: #fbd38d; }
+#message-warning:empty { margin-top: 0; }
 #contact-form ::placeholder { color: #9994a4; }
 #contact-form fieldset { margin: 0; padding: 0; border: none; min-width: 0; }
 #contact-form legend { padding: 0; margin-bottom: 0.875rem; }
