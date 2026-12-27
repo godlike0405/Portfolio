@@ -308,6 +308,18 @@ html.custom-cursor, html.custom-cursor * { cursor: none !important; }
 /* =========================================================
    TECHNOLOGIES
    ========================================================= */
+.tech-search { max-width: 24rem; margin: -2rem auto 1.75rem; text-align: center; }
+.tech-search input {
+  width: 100%; padding: 0.7rem 1rem; border: 1px solid #475569; border-radius: 1.5rem;
+  color: var(--text); background: #091424; font: 1rem var(--sans); color-scheme: dark;
+}
+.tech-search input::placeholder { color: var(--muted); }
+.tech-search input:focus-visible { outline: 2px solid var(--cyan-light); outline-offset: 3px; }
+#tech-count { display: block; min-height: 1.5rem; margin-top: 0.5rem; color: var(--muted); font-size: 0.875rem; }
+#technologies [hidden] { display: none; }
+.tech-grid.filtered { grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr)); }
+.tech-grid.filtered .tech-item { animation: none; opacity: 1; transform: none; }
+
 .tech-grid {
   display: grid; grid-template-columns: repeat(6, 1fr); gap: 4rem 2rem;
   width: 100%; max-width: 80rem; margin: 0 auto;
