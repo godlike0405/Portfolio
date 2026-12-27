@@ -10,7 +10,8 @@
   const ctx = canvas.getContext("2d");
   if (!ctx) return;
 
-  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const forcedColors = window.matchMedia("(forced-colors: active)");
   const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
   const dot = document.createElement("div");
   dot.className = "cursor-dot";
@@ -46,18 +47,25 @@
   window.addEventListener("pointermove", (e) => {
     mouse.x = e.clientX;
     mouse.y = e.clientY;
-    if (!finePointer.matches || e.pointerType !== "mouse") return hideCursor();
+    if (!finePointer.matches || forcedColors.matches || e.pointerType !== "mouse" ||
+        e.target.closest?.("textarea, input:not([type=radio]), [contenteditable=true]")) {
+      return hideCursor();
+    }
     dot.style.transform = `translate(${mouse.x}px, ${mouse.y}px)`;
     if (!pointerActive) {
       lagged.x = mouse.x;
       lagged.y = mouse.y;
       pointerActive = true;
       document.documentElement.classList.add("custom-cursor");
-      if (!reduceMotion) frameId = requestAnimationFrame(frame);
+      if (!reduceMotion.matches) frameId = requestAnimationFrame(frame);
     }
   });
   document.addEventListener("pointerleave", hideCursor);
+  window.addEventListener("blur", hideCursor);
+  document.addEventListener("visibilitychange", hideCursor);
   finePointer.addEventListener("change", hideCursor);
+  forcedColors.addEventListener("change", hideCursor);
+  reduceMotion.addEventListener("change", hideCursor);
 
   window.addEventListener("resize", () => {
     w = canvas.width = window.innerWidth;
