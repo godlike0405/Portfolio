@@ -412,9 +412,20 @@
   const message = form.elements.message;
   $("button", form).disabled = !PROFILE.email;
 
-  message.addEventListener("input", () => {
-    message.setCustomValidity(message.value.trim() ? "" : "Please enter a message.");
-  });
+  const budget = $("#message-budget");
+  const warning = $("#message-warning");
+  function updateMessage() {
+    const remaining = Math.max(0, message.maxLength - message.value.length);
+    message.setCustomValidity(message.value && !message.value.trim() ? "Please enter a message." : "");
+    budget.textContent = `${remaining} ${remaining === 1 ? "character" : "characters"} remaining`;
+    const notice = remaining === 0 ? "Message limit reached."
+      : remaining <= 100 ? "Almost at the message limit." : "";
+    if (warning.textContent !== notice) warning.textContent = notice;
+  }
+  message.addEventListener("input", updateMessage);
+  form.addEventListener("reset", () => queueMicrotask(updateMessage));
+  window.addEventListener("pageshow", updateMessage);
+  updateMessage();
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     const data = new FormData(form);

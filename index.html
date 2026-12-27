@@ -248,7 +248,12 @@
               <label><input type="radio" name="topic" value="Project" /><span>Project</span></label>
             </div>
           </fieldset>
-          <label>Message<textarea name="message" placeholder="Your message" required maxlength="2000"></textarea></label>
+          <div class="message-field">
+            <label>Message<textarea name="message" placeholder="Your message" required maxlength="2000"
+              aria-describedby="message-budget"></textarea></label>
+            <span id="message-budget"></span>
+            <span id="message-warning" role="status"></span>
+          </div>
           <button type="submit" aria-describedby="contact-hint" disabled>
             Send Message
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
